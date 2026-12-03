@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-llm-workspace"
+version = "0.1.0"
+description = "Local-first LLM workspace backend"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+dependencies = ["anyio>=3.7,<5", "fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "sqlalchemy>=2,<3", "httpx>=0.27,<1", "pydantic>=2,<3", "python-multipart>=0.0.9", "Pillow>=11,<13", "tzdata>=2025.2"]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24", "httpx>=0.27,<1"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
